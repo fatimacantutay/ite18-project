@@ -1,0 +1,37 @@
+{
+    "Heart": {
+        "description": "The muscular organ that pumps blood throughout the circulatory system via rhythmic contractions.",
+        "system": "Circulatory System",
+        "function": "Blood circulation, oxygen delivery to tissues"
+    },
+    "Liver": {
+        "description": "The largest internal organ and gland, performing essential metabolic functions including detoxification.",
+        "system": "Digestive System",
+        "function": "Metabolism, detoxification, protein synthesis"
+    },
+    "Lungs": {
+        "description": "Paired respiratory organs responsible for gas exchange between air and blood.",
+        "system": "Respiratory System",
+        "function": "Oxygenation of blood, carbon dioxide removal"
+    },
+    "Brain": {
+        "description": "The central organ of the nervous system, responsible for thought, memory, emotion, and body control.",
+        "system": "Nervous System",
+        "function": "Information processing, coordination of body functions"
+    },
+    "Stomach": {
+        "description": "A muscular organ that stores and breaks down food using gastric juices.",
+        "system": "Digestive System",
+        "function": "Food digestion, nutrient processing"
+    },
+    "Eyes": {
+        "description": "The largest artery in the body, originating from the left ventricle of the heart.",
+        "system": "Circulatory System",
+        "function": "Distribution of oxygenated blood to the body"
+    },
+    "Femur": {
+        "description": "The thigh bone, the longest and strongest bone in the human body.",
+        "system": "Skeletal System",
+        "function": "Weight bearing, movement support"
+    }
+}
