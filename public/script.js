@@ -24,19 +24,15 @@ const MODEL_CONFIGS = [
     { id: 'nerves', src: 'models/neurology1.glb', name: 'Nerves', icon: '🧠', visible: false }
 ];
 
-// ============================================
-// MESH NAME MAPPING - UPDATE THIS AFTER CHECKING CONSOLE LOGS
-// ============================================
 const PART_TO_MESH_MAP = {
-    // Format: 'AnatomyName': { meshNames: ['possible', 'mesh', 'names'], layer: 'layerId' }
     'Heart': { 
         meshNames: ['heart', 'Heart', 'cor', 'cardiac'], 
-        layer: 'organs',
+        layer: 'vessels',
         position: { x: 0, y: 1.3, z: 0 }
     },
     'Brain': { 
         meshNames: ['brain', 'Brain', 'cerebrum', 'encephalon'], 
-        layer: 'organs',
+        layer: 'nerves',
         position: { x: 0, y: 1.7, z: 0 }
     },
     'Lungs': { 
@@ -56,7 +52,7 @@ const PART_TO_MESH_MAP = {
     },
     'Eyes': { 
         meshNames: ['eye', 'Eye', 'eyes', 'Eyes', 'oculus'], 
-        layer: 'organs',
+        layer: 'nerves',
         position: { x: 0, y: 1.65, z: 0.1 }
     },
     'Femur': { 
@@ -155,18 +151,20 @@ async function loadModel(config) {
     });
 }
 
-// Handle mesh click - find matching anatomy data
 function handleMeshClick(meshName, mesh, layerId) {
-    // Try to find matching anatomy entry
     let anatomyKey = findAnatomyKeyByMeshName(meshName);
+    console.log('Clicked mesh name:', meshName);
     
     if (anatomyKey) {
+        console.log('Matched anatomy key:', anatomyKey);
         selectPart(anatomyKey, mesh);
     } else {
-        // No match found - just show the mesh name
-        selectPart(meshName, mesh);
+        console.warn('No matching anatomy key found for:', meshName);
+        // Optionally show a message or handle this case better
+        selectPart(meshName, mesh);  // This will show the name instead
     }
 }
+
 
 // Find anatomy key by mesh name
 function findAnatomyKeyByMeshName(meshName) {
@@ -294,7 +292,7 @@ function focusOnPart(partName) {
     
     const meshData = findMeshByPartName(partName);
     const partConfig = PART_TO_MESH_MAP[partName];
-    
+
     if (partConfig && partConfig.layer) {
         isolateLayer(partConfig.layer);
     }
@@ -305,9 +303,10 @@ function focusOnPart(partName) {
         highlightMesh(meshData.mesh);
         zoomToFitMesh(meshData.mesh);
     } else {
-        console.warn("Could not find mesh to zoom into. Check mesh names in console.");
+        console.warn("Could not find mesh for zooming. Check mesh names in console.");
     }
 }
+
 
 // Highlight a mesh
 function highlightMesh(mesh) {
@@ -326,8 +325,8 @@ function highlightMesh(mesh) {
     // Save original color and apply highlight
     if (mesh.material.emissive) {
         mesh.userData.originalEmissive = mesh.material.emissive.getHex();
-        mesh.material.emissive.setHex(0x00ffff);
-        mesh.material.emissiveIntensity = 0.8;
+        mesh.material.emissive.setHex(0xff9900);
+        mesh.material.emissiveIntensity = 0.2;
     }
     
     if (mesh.el) {
