@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Human Anatomy Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-orbit-controls-component@1.3.3/dist/aframe-orbit-controls-component.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+    <div class="loader">
+        <div class="spinner"></div>
+        <p id="loading-text">Loading Anatomy Models...</p>
+        <p id="loading-status">Starting...</p>
+        <div id="load-progress">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">0%</div>
+        </div>
+    </div>
+</div> 
+
+<!-- Main UI -->
+<div id="ui">
+    <div id="header">
+        <h1>🧬 Human Anatomy Explorer</h1>
+        <p class="subtitle">Click and drag to rotate</p>
+    </div>
+
+    <!-- Selected Part Info -->
+    <div id="info-panel">
+        <div class="panel-header">
+            <h2 id="part-name">Human Body</h2>
+            <button class="close-btn" onclick="clearSelection()">×</button>
+        </div>
+        <div id="part-info">
+            <p id="part-description">Click on any highlighted part to learn more about human anatomy.</p>
+            <div class="details-grid">
+                <div class="detail">
+                    <span class="detail-label">System:</span>
+                    <span id="part-system" class="detail-value">-</span>
+                </div>
+                <div class="detail">
+                    <span class="detail-label">Function:</span>
+                    <span id="part-function" class="detail-value">-</span>
+                </div>
+                <div class="detail">
+                    <span class="detail-label">Type:</span>
+                    <span id="part-type" class="detail-value">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal for Quick Select -->
+    <div id="organ-modal" class="modal-overlay" onclick="closeOrganModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modal-organ-name">Organ Name</h2>
+                <button class="modal-close-btn" onclick="closeOrganModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-description">
+                    <h3>Description</h3>
+                    <p id="modal-description">Description will appear here...</p>
+                </div>
+                <div class="modal-details">
+                    <div class="modal-detail-item">
+                        <span class="modal-label">System:</span>
+                        <span id="modal-system" class="modal-value">-</span>
+                    </div>
+                    <div class="modal-detail-item">
+                        <span class="modal-label">Function:</span>
+                        <span id="modal-function" class="modal-value">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layer Controls -->
+    <div id="layer-controls">
+        <h3><span class="icon">📁</span> Anatomy Layers</h3>
+        
+        <div class="layer-group">
+            <div class="layer-item active" onclick="toggleLayer('organs')">
+                <div class="layer-icon">🫀</div>
+                <div class="layer-info">
+                    <div class="layer-name">Organs</div>
+                    <div class="layer-desc">Internal organs</div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+
+            <div class="layer-item active" onclick="toggleLayer('muscles')">
+                <div class="layer-icon">💪</div>
+                <div class="layer-info">
+                    <div class="layer-name">Muscles</div>
+                    <div class="layer-desc">Muscular system</div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+
+            <div class="layer-item" onclick="toggleLayer('vessels')">
+                <div class="layer-icon">🩸</div>
+                <div class="layer-info">
+                    <div class="layer-name">Blood Vessels</div>
+                    <div class="layer-desc">Circulatory system</div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+
+            <div class="layer-item" onclick="toggleLayer('nerves')">
+                <div class="layer-icon">🧠</div>
+                <div class="layer-info">
+                    <div class="layer-name">Nerves</div>
+                    <div class="layer-desc">Nervous system</div>
+                </div>
+                <div class="toggle-switch">
+                    <div class="toggle-knob"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Select -->
+    <div id="quick-select">
+        <h3><span class="icon">🎯</span> Quick Select</h3>
+        <div class="quick-buttons">
+            <button class="quick-btn" onclick="focusOnPart('heart')">
+                <span class="btn-icon">❤️</span>
+                <span class="btn-text">Heart</span>
+            </button>
+            <button class="quick-btn" onclick="focusOnPart('brain')">
+                <span class="btn-icon">🧠</span>
+                <span class="btn-text">Brain</span>
+            </button>
+            <button class="quick-btn" onclick="focusOnPart('lungs')">
+                <span class="btn-icon">🫁</span>
+                <span class="btn-text">Lungs</span>
+            </button>
+            <button class="quick-btn" onclick="focusOnPart('liver')">
+                <span class="btn-icon">🍖</span>
+                <span class="btn-text">Liver</span>
+            </button>
+            <button class="quick-btn" onclick="focusOnPart('femur')">
+                <span class="btn-icon">🦴</span>
+                <span class="btn-text">Femur</span>
+            </button>
+            <button class="quick-btn" onclick="focusOnPart('aorta')">
+                <span class="btn-icon">🩸</span>
+                <span class="btn-text">Aorta</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- View Controls -->
+    <div id="view-controls">
+        <h3><span class="icon">⚙️</span> View Options</h3>
+        <div class="view-buttons">
+            <button class="view-btn" onclick="showAllLayers()">
+                <span class="view-icon">👁️</span> Show All
+            </button>
+            <button class="view-btn" onclick="hideAllLayers()">
+                <span class="view-icon">👁️‍🗨️</span> Hide All
+            </button>
+            <button class="view-btn" onclick="resetView()">
+                <span class="view-icon">↺</span> Reset View
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- A-Frame Scene -->
+<a-scene 
+    loading-screen="enabled: false"
+    renderer="antialias: true; colorManagement: true;"
+    cursor="rayOrigin: mouse"
+    raycaster="objects: .clickable">
+
+    <a-entity camera
+            wasd-controls
+            look-controls="pointerLockEnabled: false"
+            position="-0.3 2 2"
+            rotation="-25 0 0">
+    </a-entity>
+
+    <!-- Lighting -->
+    <a-entity light="type: ambient; color: #FFF; intensity: 0.5"></a-entity>
+    <a-entity light="type: directional; color: #FFF; intensity: 1.0" position="5 10 5"></a-entity>
+
+    <!-- Models will be loaded dynamically by JavaScript -->
+    <a-entity id="model-container" position="0 1 0" scale="1 1 1"></a-entity>
+
+    <!-- Simple environment -->
+    <a-sky color="#f0f0f0"></a-sky>
+    <a-entity position="0 -0.5 0">
+        <a-plane 
+            width="10" 
+            height="10" 
+            color="#e0e0e0" 
+            rotation="-90 0 0"
+            shadow="receive: true">
+        </a-plane>
+    </a-entity>
+
+</a-scene>
+
+<script src="script.js"></script>
+</body>
+</html>
