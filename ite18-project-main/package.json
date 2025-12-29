@@ -1,0 +1,13 @@
+{
+  "name": "ite18-anatomy-explorer",
+  "version": "1.0.0",
+  "description": "3D Human Anatomy Explorer",
+  "scripts": {
+    "start": "http-server public -p 8000 -c-1 --cors",
+    "dev": "http-server public -p 8000 -c-1 --cors -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+
